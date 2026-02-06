@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Blog</title>
+    <style>
+        body{
+            background-color: rgb(255, 255, 255);
+        }
+        p{
+            text-align: center;
+        }
+        input[type=submit]{
+            background-color: red;
+            color: white;
+            padding: 0.5em 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <form action="" method="POST">
+        {% csrf_token %}
+
+        <br><br>
+        <div class="alert alert-danger" role="alert" style="text-align: center; font-size: 1.5em;margin-top: 100px;">
+            Are you sure you want to delete "{{blog.title }}"?
+        </div>
+        <p>
+            <a href="{% url 'retrieve_blog' %}"><--Return</a>
+        </p>
+        <p>
+            <input type="submit" value="confirm">
+        </p>
+    </form>
+</body>
+</html>
